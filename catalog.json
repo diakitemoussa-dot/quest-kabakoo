@@ -1,0 +1,149 @@
+{
+ "items": [
+  {
+   "id": "dogon",
+   "version": "3",
+   "pkg": "com.moussa.dogon",
+   "type": "experience",
+   "title": "Guyo - L'univers Dogon",
+   "file": "Guyo_dogon_v3.apk",
+   "size": 139775909,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/Guyo_dogon_v3.apk",
+   "icon": "icons/Guyo_dogon_v3.png"
+  },
+  {
+   "id": "poula",
+   "version": "0.1.0",
+   "pkg": "com.Kabakoo.poula",
+   "type": "game",
+   "title": "Kabakoo Poula",
+   "file": "KabakooPoula.apk",
+   "size": 124164449,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/KabakooPoula.apk"
+  },
+  {
+   "id": "salle",
+   "version": "",
+   "pkg": "com.Kabakoo.SALLEMULTIFONCTION",
+   "type": "experience",
+   "title": "Salle multifonction",
+   "file": "SalleMultifonction.apk",
+   "size": 161376662,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/SalleMultifonction.apk"
+  },
+  {
+   "id": "basket",
+   "version": "",
+   "pkg": "com.Kabakoo.BasketBall",
+   "type": "game",
+   "title": "BasketBall",
+   "file": "BasketBall.apk",
+   "size": 174570456,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/BasketBall.apk"
+  },
+  {
+   "id": "musee",
+   "type": "game",
+   "title": "Kabakoomusuem",
+   "version": "",
+   "file": "com.DefaultCompany.Kabakoomusuem.apk",
+   "pkg": "com.DefaultCompany.Kabakoomusuem",
+   "updated": "2026-12-11T19:10:30.341Z",
+   "size": 1681897484,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/com.DefaultCompany.Kabakoomusuem.apk"
+  },
+  {
+   "id": "v360",
+   "version": "",
+   "pkg": "",
+   "type": "video",
+   "title": "Djenné 360° (visualiseur)",
+   "file": "video360-djenne.mp4",
+   "size": 51474547,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/video360-djenne.mp4",
+   "icon": "icons/video360-djenne.png"
+  },
+  {
+   "id": "vfr",
+   "version": "",
+   "pkg": "",
+   "type": "video",
+   "title": "Mosquée de Djenné 360° (French)",
+   "file": "French_djenne_360.mp4",
+   "size": 319778440,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/French_djenne_360.mp4",
+   "icon": "icons/French_djenne_360.png"
+  },
+  {
+   "id": "273cb29a-6b38-45e3-919e-928ba019fe93",
+   "type": "game",
+   "title": "oculus",
+   "version": "",
+   "file": "com.google.android.apps.youtube.vr.oculus.apk",
+   "pkg": "com.google.android.apps.youtube.vr.oculus",
+   "updated": "2026-12-11T19:13:18.596Z",
+   "size": 103653638,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/com.google.android.apps.youtube.vr.oculus.apk",
+   "icon": "icons/com.google.android.apps.youtube.vr.oculus.png"
+  },
+  {
+   "id": "3d33b860-bdab-4024-b656-806d1af999f5",
+   "type": "game",
+   "title": "arkio",
+   "version": "",
+   "file": "com.arkio.arkio.apk",
+   "pkg": "com.arkio.arkio",
+   "updated": "2026-12-11T19:13:30.516Z",
+   "size": 321279354,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/com.arkio.arkio.apk",
+   "icon": "icons/com.arkio.arkio.png"
+  },
+  {
+   "id": "d6d497ca-2827-4218-a99c-ca9120c187a0",
+   "type": "game",
+   "title": "urpblank",
+   "version": "",
+   "file": "com.UnityTechnologies.com.unity.template.urpblank.apk",
+   "pkg": "com.UnityTechnologies.com.unity.template.urpblank",
+   "updated": "2026-12-11T19:13:41.882Z",
+   "size": 107047984,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/com.UnityTechnologies.com.unity.template.urpblank.apk",
+   "icon": "icons/com.UnityTechnologies.com.unity.template.urpblank.png"
+  },
+  {
+   "id": "19242a7d-3f29-45ec-a43b-830641c5d657",
+   "type": "game",
+   "title": "HyperDash",
+   "version": "",
+   "file": "com.TriangleFactory.HyperDash.apk",
+   "pkg": "com.TriangleFactory.HyperDash",
+   "updated": "2026-12-11T19:13:50.050Z",
+   "size": 69246709,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/com.TriangleFactory.HyperDash.apk",
+   "icon": "icons/com.TriangleFactory.HyperDash.png"
+  },
+  {
+   "id": "8f285231-2fc4-4cd7-bfb6-e7e42b6ba2a6",
+   "type": "video",
+   "title": "Yɛrɛ-yɛrɛ (vidéo 9 min)",
+   "version": "v2",
+   "file": "Yere-yere_v2.mp4",
+   "pkg": "",
+   "updated": "2026-12-15T17:59:58.010Z",
+   "size": 163231718,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/Yere-yere_v2.mp4",
+   "icon": "icons/Yere-yere_v2.png"
+  },
+  {
+   "id": "yere-v7-quest",
+   "type": "experience",
+   "title": "Yɛrɛ-yɛrɛ v7 (Quest, hors ligne)",
+   "version": "1.2",
+   "file": "Yere-yere_v7.apk",
+   "pkg": "africa.kabakoo.yereyere",
+   "updated": "2026-12-16T20:01:43.572Z",
+   "size": 189990276,
+   "url": "https://relais-quest.diakite-moussa.workers.dev/dl/catalogue/Yere-yere_v7.apk"
+  }
+ ]
+}

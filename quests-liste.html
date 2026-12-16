@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liste des Quest — Kabakoo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2355415D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F9D58B'/%3E%3C/svg%3E">
+<style>
+:root{--violet:#55415D;--deep:#2A1F33;--ink:#0E0816;--cream:#F8F3EA;--gold:#F9D58B;--lilac:#C3A5C7;--ok:#8fe3b5;--err:#ff8f8f;--line:rgba(249,213,139,.2)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:var(--cream);font:15px/1.45 "Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+body{background:radial-gradient(900px 500px at 15% -10%,rgba(195,165,199,.25),transparent 60%),radial-gradient(800px 500px at 95% 10%,rgba(249,213,139,.14),transparent 55%),linear-gradient(180deg,#3b2a48 0%,var(--deep) 45%,var(--ink) 100%) fixed;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff8,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff8,transparent),radial-gradient(1px 1px at 45% 70%,#f9d58bcc,transparent),radial-gradient(1px 1px at 85% 60%,#fff8,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#f9d58bcc,transparent);background-size:420px 420px;animation:tw 8s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.4}to{opacity:1}}
+main{position:relative;max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:42px;height:42px;border-radius:14px;background:conic-gradient(from 210deg,var(--gold),var(--lilac),var(--violet),var(--gold));display:grid;place-items:center;box-shadow:0 0 30px rgba(249,213,139,.35)}.mark::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.brand h1{margin:0;font-size:20px;letter-spacing:.34em}.brand p{margin:0;font-size:12px;letter-spacing:.18em;color:var(--lilac);text-transform:uppercase}
+a.pill,button.pill{background:rgba(42,31,51,.55);border:1px solid var(--line);backdrop-filter:blur(16px);padding:10px 18px;border-radius:99px;color:var(--cream);text-decoration:none;font:inherit;font-size:13px;letter-spacing:.05em;cursor:pointer;transition:.25s}
+a.pill:hover,button.pill:hover{border-color:var(--gold);color:var(--gold)}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.hero h2{margin:0;font-size:36px;font-weight:300;letter-spacing:.04em}.hero h2 b{color:var(--gold);font-weight:600}.hero p{margin:4px 0 0;color:var(--lilac)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+input,button{font:inherit}input{background:rgba(14,8,22,.55);color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:11px 14px}input:focus{outline:0;border-color:var(--gold)}
+.cta{background:linear-gradient(135deg,var(--gold),#f3b86a);color:var(--ink);font-weight:700;border:0;padding:11px 20px;border-radius:12px;cursor:pointer;transition:.25s;box-shadow:0 8px 30px rgba(249,213,139,.25)}.cta:hover{transform:translateY(-2px)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--cream);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:13px}.ghost:hover{border-color:var(--gold);color:var(--gold)}.ghost.del:hover{border-color:var(--err);color:var(--err)}
+.glass{background:rgba(42,31,51,.55);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px rgba(14,8,22,.5)}
+#adminbar{padding:16px 18px;margin-bottom:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}#adminbar small{color:var(--lilac);margin-right:6px}#adminbar input{width:150px}
+#msg{min-height:22px;margin:0 0 14px;font-size:13.5px;color:var(--lilac)}#msg.err{color:var(--err)}#msg.ok{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{padding:22px 18px 16px;position:relative;overflow:hidden;transition:.35s cubic-bezier(.2,.8,.2,1);animation:in .7s both}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 24px 70px rgba(249,213,139,.14)}
+.card svg{position:absolute;right:-14px;top:-6px;width:110px;opacity:.16}
+.card .lab{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--lilac)}
+.card .num{font-size:60px;line-height:1;font-weight:200;color:var(--gold);margin:4px 0 10px;letter-spacing:.02em}
+.card .sn{font:12px ui-monospace,Consolas,monospace;color:var(--cream);opacity:.85;word-break:break-all}
+.card .sn small{display:block;font:10px "Segoe UI",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--lilac);margin-bottom:2px}
+.tag{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(249,213,139,.14);color:var(--gold)}
+.acts{display:flex;gap:6px;margin-top:14px}.acts[hidden]{display:none}
+.card{cursor:pointer}
+#dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(14,8,22,.65);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.4s}#dlg.show{opacity:1;pointer-events:auto}
+#dlg .box{width:min(760px,100%);max-height:88vh;overflow:auto;padding:28px;transform:translateY(20px) scale(.97);transition:.5s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin;scrollbar-color:var(--violet) transparent}#dlg.show .box{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.dh .lab{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--lilac)}.dh .big{font-size:76px;line-height:1;font-weight:200;color:var(--gold)}
+.dsn{font:13px ui-monospace,Consolas,monospace;opacity:.85;margin:4px 0 14px;word-break:break-all}
+.desc{white-space:pre-wrap;line-height:1.6;background:rgba(14,8,22,.4);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}.stat{background:rgba(248,243,234,.05);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.stat small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lilac)}.stat b{font-size:17px;font-weight:600}
+.bar{height:6px;border-radius:9px;background:rgba(248,243,234,.1);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lilac),var(--gold))}
+#dlg h4{margin:14px 0 6px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--lilac);font-weight:600}
+.li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}.li span:first-child{word-break:break-all}.li em{font-style:normal;color:var(--lilac);white-space:nowrap}
+#dlg textarea{width:100%;min-height:130px;background:rgba(14,8,22,.55);color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;margin-bottom:8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--lilac);padding:50px 10px}
+</style></head><body><div class="stars"></div>
+<main>
+<header><div class="brand"><div class="mark"></div><div><h1>KABAKOO</h1><p>Quest Installer</p></div></div><a class="pill" href="./">← Retour au monde 3D</a></header>
+<div class="hero"><div><h2>Liste des <b>Quest</b></h2><p><span id="count">0</span> casque(s) enregistré(s) · reconnus par leur numéro</p></div>
+<div class="tools"><input id="q" placeholder="Chercher un numéro ou un n° de série" size="30"></div></div>
+<div id="adminbar" class="glass"><span id="adm-off"><small>Pour ajouter ou modifier :</small><input id="code" type="password" placeholder="Code admin"> <button class="cta" id="login">Entrer</button></span>
+<span id="adm-on" hidden><small>Ajouter un casque :</small><input id="n-num" placeholder="N° (ex. 7 ou K7)" style="width:140px"><input id="n-serial" placeholder="Numéro de série" size="22"> <button class="cta" id="add">Ajouter / mettre à jour</button> <button class="ghost" id="logout">Quitter l'admin</button></span></div>
+<div id="msg"></div>
+<div class="grid" id="grid"></div>
+</main>
+<div id="dlg" onclick="if(event.target===this)closeD()"><div class="box glass" id="dbox"></div></div>
+<script src="config.js"></script>
+<script>
+const maskSN=(s)=>((window.QI||{}).static&&s?'••••'+String(s).slice(-3):s);
+const $=(s)=>document.querySelector(s);let list=[],admin=sessionStorage.getItem('adminCode')||'';
+const msg=(t,c='')=>{const m=$('#msg');m.textContent=t;m.className=c};
+const svg='<svg viewBox="0 0 120 70" fill="none" stroke="#F9D58B" stroke-width="4"><rect x="8" y="10" width="104" height="50" rx="22"/><circle cx="42" cy="35" r="11"/><circle cx="78" cy="35" r="11"/></svg>';
+async function load(){list=(await (await fetch((window.QI||{}).quests||'/api/quests')).json()).quests.sort((a,b)=>String(a.number).localeCompare(String(b.number),'fr',{numeric:true}));render()}
+const nm=(n)=>/^\d+$/.test(String(n))?String(n).padStart(2,'0'):String(n);
+function render(){
+  $('#adm-off').hidden=!!admin;$('#adm-on').hidden=!admin;
+  const f=$('#q').value.trim().toLowerCase();const items=list.filter(x=>!f||String(x.number).toLowerCase().includes(f)||x.serial.toLowerCase().includes(f));
+  $('#count').textContent=list.length;const g=$('#grid');g.innerHTML='';
+  if(!items.length){g.innerHTML='<div class="empty">'+(list.length?'Aucun casque ne correspond.':'Aucun casque pour l\'instant. Connectez un Quest sur la page principale, ou ajoutez-en un à la main avec le code admin.')+'</div>';return}
+  items.forEach((x,i)=>{const c=document.createElement('div');c.className='card glass';c.style.animationDelay=(i*0.04)+'s';
+    c.innerHTML=svg+'<div class="lab">Quest</div><div class="num"></div><div class="sn"><small>Numéro de série</small><span></span></div>'+(x.auto?'<span class="tag">numéro provisoire</span>':'')+'<div class="acts" '+(admin?'':'hidden')+'><button class="ghost ed">Changer le n°</button><button class="ghost del">Retirer</button></div>';
+    c.querySelector('.num').textContent=nm(x.number);c.querySelector('.sn span').textContent=maskSN(x.serial);
+    c.querySelector('.ed').onclick=async()=>{const v=prompt('Nouveau numéro pour le casque '+maskSN(x.serial)+' :',x.number);if(v)save(x.serial,v)};
+    c.querySelector('.del').onclick=async()=>{if(!confirm('Retirer le Quest n° '+x.number+' de la liste ?'))return;await fetch('/api/quests?serial='+encodeURIComponent(x.serial),{method:'DELETE',headers:{'x-admin-code':admin}});load()};
+    c.onclick=(e)=>{if(e.target.closest('.acts'))return;openD(x)};g.appendChild(c)})}
+async function save(serial,number){const r=await fetch('/api/quests',{method:'POST',headers:{'x-admin-code':admin},body:JSON.stringify({serial,number})});const j=await r.json();if(!r.ok)return msg(j.error||'Erreur','err');msg('✔ Quest n° '+j.quest.number+' enregistré','ok');load()}
+$('#login').onclick=async()=>{const c=$('#code').value.trim();const r=await fetch('/api/admin-check',{headers:{'x-admin-code':c}});if(!r.ok)return msg('Code incorrect.','err');admin=c;sessionStorage.setItem('adminCode',c);msg('');render()};
+$('#logout').onclick=()=>{admin='';sessionStorage.removeItem('adminCode');render()};
+$('#add').onclick=()=>{const s=$('#n-serial').value.trim(),n=$('#n-num').value;if(!s||!n)return msg('Indiquez le numéro et le numéro de série.','err');save(s,n);$('#n-serial').value='';$('#n-num').value=''};
+const fm=(n)=>n>1e9?(n/1e9).toFixed(1)+' Go':n>1e6?(n/1e6).toFixed(0)+' Mo':n>1e3?(n/1e3).toFixed(0)+' Ko':n+' o';
+function closeD(){$('#dlg').classList.remove('show')}
+function openD(x){
+  const i=x.info||{},b=$('#dbox'),t=(s)=>{const e=document.createElement('span');e.textContent=s;return e.innerHTML};
+  const used=i.storageTotal?i.storageTotal-i.storageFree:0,pct=i.storageTotal?Math.round(used/i.storageTotal*100):0;
+  b.innerHTML='<div class="dh"><div><div class="lab">Quest</div><div class="big">'+nm(x.number)+'</div></div><button class="ghost" onclick="closeD()">Fermer</button></div>'
+   +'<div class="dsn">N° de série : '+t(maskSN(x.serial))+(x.auto?' · numéro provisoire':'')+'</div>'
+   +(x.description?'<div class="desc">'+t(x.description)+'</div>':'<div class="desc" style="color:var(--lilac)">Aucune description pour l\'instant.</div>')
+   +(i.model?'<div class="stats"><div class="stat"><small>Modèle</small><b>'+t(i.model.replace('_',' '))+'</b></div>'+(i.os?'<div class="stat"><small>Système</small><b>Android '+t(i.os)+'</b></div>':'')+(i.battery!=null?'<div class="stat"><small>Batterie</small><b>'+i.battery+' %</b></div>':'')+(i.storageTotal?'<div class="stat"><small>Stockage</small><b>'+fm(used)+' / '+fm(i.storageTotal)+'</b><div class="bar"><i style="width:'+pct+'%"></i></div></div>':'')+'</div>':'')
+   +(i.apps&&i.apps.length?'<h4>Applications installées ('+i.apps.length+')</h4>'+i.apps.map(a=>'<div class="li"><span>'+t(a.pkg)+'</span><em>'+(a.version?'v'+t(a.version)+' · ':'')+fm(a.size)+'</em></div>').join(''):'')
+   +(i.files&&i.files.length?'<h4>Fichiers ('+i.files.length+')</h4>'+i.files.map(f=>'<div class="li"><span>'+t(f.path)+'</span><em>'+fm(f.size)+'</em></div>').join(''):'')
+   +(i.collected?'<h4>Dernier relevé</h4><div class="li"><span>'+new Date(i.collected).toLocaleString('fr-FR')+'</span></div>':'')
+   +(admin?'<h4>Modifier la description</h4><textarea id="dtxt"></textarea><button class="cta" id="dsave">Enregistrer la description</button> <span id="dmsg"></span>':'');
+  if(admin){$('#dtxt').value=x.description||'';$('#dsave').onclick=async()=>{const r=await fetch('/api/quests',{method:'POST',headers:{'x-admin-code':admin},body:JSON.stringify({serial:x.serial,number:x.number,description:$('#dtxt').value})});$('#dmsg').textContent=r.ok?'✔ enregistrée':'Erreur';if(r.ok)load()}}
+  $('#dlg').classList.add('show')}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+$('#q').oninput=render;load();
+</script></body></html>

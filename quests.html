@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quest · Kabakoo — l'étagère</title>
+<link rel="icon" type="image/png" href="logo-kabakoo.png">
+<style>
+  :root{--aub:#55415D;--cream:#F8F3EA;--gold:#F9D58B;--lilac:#C3A5C7;--night:#1b1322}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;overflow:hidden;background:#4f4057;color:var(--cream);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+  /* en-tête discret */
+  .top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:22px 30px;pointer-events:none;z-index:5}
+  .brand{display:flex;align-items:center;gap:14px;letter-spacing:.42em;font-size:13px;font-weight:600;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+  .brand i{width:34px;height:34px;background:url(logo-kabakoo.png) center/contain no-repeat;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+  .links{pointer-events:auto;display:flex;gap:10px}
+  .links a{color:var(--cream);text-decoration:none;font-size:13px;letter-spacing:.06em;padding:9px 16px;border-radius:999px;background:rgba(27,19,34,.45);border:1px solid rgba(248,243,234,.16);backdrop-filter:blur(8px);transition:.25s}
+  .links a:hover{background:rgba(249,213,139,.16);border-color:rgba(249,213,139,.5);color:var(--gold)}
+  /* consigne */
+  .hint{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:rgba(248,243,234,.82);text-shadow:0 2px 14px rgba(0,0,0,.6);transition:opacity .6s;pointer-events:none;z-index:4;text-align:center}
+  .hint b{color:var(--gold);font-weight:600}
+  body:not(.ov) .hint{opacity:0}
+  /* bulle de survol */
+  #tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .2s;display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;background:rgba(27,19,34,.72);border:1px solid rgba(249,213,139,.35);backdrop-filter:blur(10px)}
+  #tip.on{opacity:1}
+  #tip::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-9px;width:0;height:0;border-style:solid;border-width:9px 12px 9px 0;border-color:transparent rgba(27,19,34,.85) transparent transparent;filter:drop-shadow(-1px 0 0 rgba(249,213,139,.35))}
+  #tip b{font-size:22px;font-weight:300;color:var(--gold);letter-spacing:.08em}
+  #tip span{font-size:12px;color:var(--lilac);letter-spacing:.08em}
+  /* aperçu en bas : texte seul, sans fond */
+  #preview{position:fixed;left:50%;bottom:44px;transform:translate(-50%,24px);z-index:6;text-align:center;opacity:0;pointer-events:none;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);text-shadow:0 2px 24px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.5);width:min(92vw,760px)}
+  #preview.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  #pv-num{font-size:clamp(54px,9vw,104px);font-weight:200;line-height:1;color:var(--gold);letter-spacing:.06em}
+  #pv-sub{margin-top:10px;font-size:clamp(14px,1.7vw,19px);color:var(--cream);letter-spacing:.08em}
+  #pv-sn{margin-top:6px;font-family:Consolas,ui-monospace,monospace;font-size:13px;color:var(--lilac);letter-spacing:.16em}
+  .acts{margin-top:22px;display:flex;gap:26px;justify-content:center;align-items:center}
+  .go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:14px;font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);padding:10px 4px;border-bottom:1px solid rgba(249,213,139,.5);transition:.3s}
+  .go svg{width:26px;height:26px;transition:transform .35s}
+  .go:hover{letter-spacing:.38em;border-color:var(--gold)}
+  .go:hover svg{transform:translateX(8px)}
+  .ghost{all:unset;cursor:pointer;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:rgba(248,243,234,.72);padding:10px 4px;transition:.3s}
+  .ghost:hover{color:var(--cream)}
+  /* barre quand le casque est branché à la télé */
+  #tvbar{position:fixed;left:50%;bottom:30px;transform:translate(-50%,18px);z-index:6;opacity:0;pointer-events:none;transition:opacity .8s,transform .8s}
+  #tvbar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  body.busy #preview,body.busy #tvbar{pointer-events:none}
+  /* chargement */
+  #loader{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 40%,#46344d,#1b1322);transition:opacity .9s .1s,visibility 0s 1s}
+  #loader.off{opacity:0;visibility:hidden;pointer-events:none}
+  #loader .logo{width:84px;height:84px;background:url(logo-kabakoo.png) center/contain no-repeat;animation:sp 6s linear infinite;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  #ld-txt{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--lilac)}
+  .bar{width:min(320px,70vw);height:3px;border-radius:3px;background:rgba(248,243,234,.12);overflow:hidden}
+  #ld-bar{height:100%;width:0;background:linear-gradient(90deg,#C3A5C7,#F9D58B);transition:width .3s}
+  #empty{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;display:none;text-align:center;line-height:1.7;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  #empty.on{display:block}
+  #empty a{color:var(--gold)}
+  .cnt{position:fixed;right:30px;bottom:34px;z-index:4;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(248,243,234,.6);pointer-events:none}
+  .cnt b{color:var(--gold);font-weight:500;font-size:16px;letter-spacing:.1em}
+  body:not(.ov) .cnt{opacity:0}
+  .vign{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(ellipse at 50% 42%,rgba(20,12,26,0) 30%,rgba(20,12,26,.62) 100%),linear-gradient(to top,rgba(20,12,26,.92) 0,rgba(20,12,26,.55) 26%,rgba(20,12,26,0) 52%)}
+  body.foc .vign{opacity:1}
+  /* les modèles 3D restent dans le noir, puis la lumière revient */
+  #dusk{position:fixed;inset:0;z-index:3;background:#050308;pointer-events:none;opacity:.9;transition:opacity 1.6s cubic-bezier(.45,0,.2,1)}
+  #dusk.lit{opacity:0}
+</style>
+</head>
+<body class="ov">
+<canvas id="c" tabindex="0"></canvas>
+
+<div class="top">
+  <div class="brand"><i></i>KABAKOO · QUEST</div>
+  <div class="links"><a href="quests-liste.html">Liste &amp; administration</a><a href="./">Installer sur un casque</a></div>
+</div>
+
+<div class="vign"></div>
+<div class="hint">Cliquez sur un casque · glissez pour tourner · molette pour zoomer</div>
+<div class="cnt"><b id="count">0</b> casques</div>
+<div id="tip"></div>
+
+<div id="preview">
+  <div id="pv-num"></div>
+  <div id="pv-sub"></div>
+  <div id="pv-sn"></div>
+  <div class="acts">
+    <button class="go" id="plug" type="button">Brancher à la TV
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+    </button>
+    <button class="ghost" id="back" type="button">Reposer</button>
+  </div>
+  <div id="pv-hint" style="margin-top:10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(248,243,234,.5)">glissez pour tourner autour · molette pour zoomer</div>
+</div>
+
+<div id="tvbar"><button class="ghost" id="back2" type="button">← Reposer le casque dans l’étagère</button><div style="margin-top:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(248,243,234,.55);text-align:center">glissez pour tourner · molette pour zoomer</div></div>
+
+<div id="empty">Aucun casque enregistré pour le moment.<br>Ajoutez-en depuis la <a href="quests-liste.html">liste &amp; administration</a>.</div>
+
+<div id="dusk"></div>
+<div id="loader"><div class="logo"></div><div id="ld-txt">Ouverture de l'étagère…</div><div class="bar"><div id="ld-bar"></div></div></div>
+
+<script src="config.js"></script><script src="quests3d.js"></script>
+<script>
+  // le décor de survol ne sert que tant que l'on est devant l'étagère
+  new MutationObserver(()=>{}).observe(document.body,{attributes:true});
+  setInterval(()=>{ if(window.__dbg) {const st=window.__dbg.state;document.body.classList.toggle('ov',st==='overview');document.body.classList.toggle('foc',st==='toFocus'||st==='focus');} },200);
+</script>
+</body>
+</html>
